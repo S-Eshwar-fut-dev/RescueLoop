@@ -2,13 +2,13 @@ services:
   - type: web
     name: rescueloop
     runtime: docker
+    plan: free
     dockerfilePath: ./Dockerfile
     numInstances: 1
     healthCheckPath: /health
-    disk:
-      name: rescueloop-data
-      mountPath: /app/data
-      sizeGB: 1
+    # NOTE: Render free tier has no persistent disk (SQLite resets on restart/redeploy)
+    # and sleeps after ~15 min idle. For durable production storage, upgrade to Starter
+    # and attach a persistent disk at /app/data.
     envVars:
       - key: DB_PATH
         value: /app/data/rescueloop.db
