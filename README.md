@@ -96,17 +96,31 @@ docker compose logs -f
 ```
 Recommended hosts: **Render** ([render.yaml](render.yaml) is preconfigured for `plan: free` — zero cost, **no persistent disk**, so SQLite resets on restarts/redeploys and the service sleeps after ~15 min idle; for durable SQLite persistence across restarts, switch to `plan: starter` and attach a disk at `/app/data`) or **Railway** (single web service from `Dockerfile` with a volume at `/app/data`). Always run **one replica** with `DB_PATH=/app/data/rescueloop.db`, `ENABLE_EVAL_API=true`, secrets `TMS_API_KEY`, `OPS_TOKEN`, `DATA_KEY`, health check `/health`, and managed HTTPS.
 
-## Publishing to GitHub (requires your approval)
-Before running `git push`, confirm `.env`, `data/`, `*.db*`, `.encryption-key`, `*.key` and `*.jsonl` do **not** appear in `git status`:
-```powershell
-git init
-git add .
-git status
-git commit -m "Harden RescueLoop NDR recovery pilot"
-git branch -M main
-git remote add origin https://github.com/<your-user>/rescueloop.git
-git push -u origin main
-```
+## Test access and logins
+- **Automated evaluator API (`/api/eval/conversations`, `/api/eval/conversations/{id}/messages`):** no operator login required. Pass your own sandbox `tms_api_key` in the request body; each tenant is isolated.
+- **Local demo mode (`TMS_API_KEY` blank):** no login required. Opens immediately with 8 synthetic demo shipments (`DEMO-1001`–`DEMO-1008`).
+- **Live ops console (`https://rescueloop-uqn0.onrender.com`):** protected by a private `OPS_TOKEN` (never committed to Git). Click **Access token** in the header and paste the operator token when running a live demo.
+- **Customer chat (`/chat/{conversation_id}`):** unguessable capability URL generated per conversation; requires no operator token and exposes only that shipment's transcript.
+
+## Feature status
+| Area | Status | Notes |
+|---|---|---|
+| Discovery & pilot metrics plan | Complete | [docs/discovery.md](docs/discovery.md), [docs/dataset.md](docs/dataset.md) |
+| Dellivery TMS integration | Complete & live-verified | Shared 30/min limiter, 429 cooldown, HTTP-date `Retry-After`, pagination, reconciliation |
+| Multilingual chat (EN / Hinglish / HI / TA) | Complete | Deterministic local NLU + policy gate; 300/300 dev replay, 11/11 invalid pincodes rejected |
+| Confirmed write-back & idempotency | Complete & live-verified | Stable SHA-256 keys, immutable payloads, lost-write replay verified with zero duplicates |
+| Competition evaluator API | Complete & live-verified | Exact contract; 5/5 passed on Render (`reattempt`, `address`, `prepaid`, `rto`, `opt_out`) |
+| Ops console & customer chat UI | Complete | Queue filters, write-back badges, timeline, takeover, manual reply, masked token modal |
+| Safety & encryption | Complete | Normalized phone `STOP` suppression, abuse ≠ RTO, no promises, Fernet-encrypted SQLite |
+| Brand configuration | Basic | `brands.json` tone/language/allowed actions (no admin UI) |
+| Optional webhook re-poll trigger | Complete | Disabled unless `WEBHOOK_SECRET` is configured; triggers authoritative re-poll only |
+| WhatsApp / voice / SSO / final-delivery feed | Deferred | Out of pilot scope; documented under Honest limitations |
+
+See [docs/traceability.md](docs/traceability.md) and [docs/live_smoke.md](docs/live_smoke.md) for full evidence.
+
+## AI usage log
+- **Runtime application:** uses **zero** external LLM API calls. All intent parsing, validation, policy enforcement, and responses run locally and deterministically so no customer PII leaves the server.
+- **Development workflow:** AI coding assistance (Gemini/Antigravity) was used to audit the existing repository, harden TMS retry/reconciliation and Unicode regex edge cases, expand unit/adversarial tests, polish the operations console UI, configure Docker/Render deployment, and update documentation. Every change was inspected, executed against real unit tests (`41/41`), the 300-sample replay (`300/300`), and the live Dellivery TMS sandbox (local + deployed Render HTTPS) before being committed.
 
 ## File map
 | Path | Purpose |
