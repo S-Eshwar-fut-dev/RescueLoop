@@ -1,5 +1,8 @@
 # RescueLoop — Dellivery NDR Rescue
 
+**Live deployment:** https://rescueloop-uqn0.onrender.com (Render Free, `mode=live`, `eval_enabled=true`)  
+**Repository:** https://github.com/S-Eshwar-fut-dev/RescueLoop
+
 A multilingual, verified shipment-recovery pilot for the India AI Open FDE Build challenge. It converts customer-confirmed intent into validated, read-back-verified TMS actions, preserves an encrypted audit trail, and gives operations an exception-first command center.
 
 ## Quick start

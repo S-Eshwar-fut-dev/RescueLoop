@@ -31,8 +31,21 @@ Tenant isolation verified immediately afterwards: ops tenant `/api/ops` total re
 - Manual live UI actions confirmed in `/api/ops`: `reattempt:verified=1`, `address_update:verified=1`, `prepaid:verified=1`, `rto:verified=1`, `pending=0`, `exceptions=1` (human takeover), `median_minutes=6.9`, potential avoided RTO `₹450–₹600`.
 - Subsequent poll returned `1,998` open NDRs (`error=null`), matching the 2 closed transitions (`reattempt` and `rto`).
 
+## 4. Public HTTPS Render deployment verification (`https://rescueloop-uqn0.onrender.com`)
+
+Executed on 23 December 2026 IST against the deployed Render Free Docker web service:
+
+| Check | Result |
+|---|---|
+| `GET /health` | `HTTP 200`, `{"status":"ok","mode":"live","eval_enabled":true}` |
+| Security headers | `CSP`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Cache-Control: no-store` all present |
+| Static assets & `/favicon.ico` | `/`, `/static/ops.js`, `/static/chat.js`, `/static/style.css` all `HTTP 200`; `/favicon.ico` `HTTP 204` |
+| `GET /api/ops` (unauthenticated) | `HTTP 401` |
+| `scripts/sandbox_smoke.py --url https://rescueloop-uqn0.onrender.com` | `reattempt PASS`, `address PASS`, `prepaid PASS`, `rto PASS`, `opt_out PASS` (separate ephemeral test tenant, zero duplicate timeline entries) |
+| `GET /api/ops` (authenticated) | `HTTP 200`, `mode=live`, `ingested=1998`, `error=null` (strictly isolated from the 5 smoke-test tenant conversations) |
+
+*Note: Render Free uses ephemeral storage (SQLite resets on restart/redeploy) and sleeps after ~15 minutes idle.*
+
 ## Important sandbox quirk discovered
 
 `POST /v1/sandbox/ndr` assigns the **same placeholder phone number** across multiple newly created NDRs in the same tenant (`same_phone=True`). Because RescueLoop enforces tenant-scoped phone suppression after `STOP`, running `opt_out` **before** another test case in the same sandbox tenant intentionally suppresses the subsequent NDR. Always run `opt_out` **last** (as `scripts/sandbox_smoke.py` does) or in a separate test tenant.
-
-These results verify a locally running HTTP server against the official Dellivery TMS sandbox, not a publicly hosted deployment URL.
