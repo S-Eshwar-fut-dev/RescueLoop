@@ -1,0 +1,12 @@
+.env
+data
+*.db*
+.encryption-key
+*.key
+.git
+.venv
+__pycache__
+*.pyc
+*.jsonl
+*.zip
+*.log

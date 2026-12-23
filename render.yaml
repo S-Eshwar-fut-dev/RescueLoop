@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: rescueloop
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    numInstances: 1
+    healthCheckPath: /health
+    disk:
+      name: rescueloop-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: DB_PATH
+        value: /app/data/rescueloop.db
+      - key: ENABLE_EVAL_API
+        value: "true"
+      - key: POLL_SECONDS
+        value: "120"
+      - key: REMINDER_SECONDS
+        value: "900"
+      - key: ESCALATION_SECONDS
+        value: "900"
+      - key: CHAT_COST_INR
+        value: "0"
+      - key: TMS_API_KEY
+        sync: false
+      - key: OPS_TOKEN
+        sync: false
+      - key: DATA_KEY
+        sync: false
