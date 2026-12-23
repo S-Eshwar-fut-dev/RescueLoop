@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dellivery • Delivery Assistance</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/chat.js" defer></script>
+</head>
+<body class="chat-page">
+  <main class="phone">
+    <header class="chat-head">
+      <span class="mark" aria-hidden="true">↻</span>
+      <div class="chat-head-text">
+        <h1 id="title">Delivery assistance</h1>
+        <p id="subtitle">Secure shipment support</p>
+      </div>
+      <span class="chat-status" id="connection">Connecting</span>
+    </header>
+    <div class="chat-notice">This chat is for this shipment only. Never share bank details, PINs or OTPs. Reply <strong>STOP</strong> anytime to opt out.</div>
+    <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+    <div id="chat-error" class="chat-error hidden" role="alert"></div>
+    <form id="chat-form" class="chat-form">
+      <input id="chat-input" placeholder="Type a message in English, हिंदी, தமிழ் or Hinglish…" maxlength="2000" aria-label="Message" required>
+      <button id="chat-send" type="submit" class="primary">Send ↗</button>
+    </form>
+  </main>
+</body>
+</html>

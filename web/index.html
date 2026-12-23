@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RescueLoop • Operations Command Center</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/ops.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <a class="brand" href="/">
+        <span class="mark" aria-hidden="true">↻</span>
+        <span class="brand-text">RescueLoop<small>LAST-MILE RECOVERY</small></span>
+      </a>
+      <nav class="nav" aria-label="Queue views">
+        <span class="nav-label">WORKSPACE</span>
+        <button type="button" class="nav-item active" id="all-nav">
+          <span class="nav-icon" aria-hidden="true">◉</span>
+          <span class="nav-title">Recovery queue</span>
+          <span class="count" id="all-count">0</span>
+        </button>
+        <button type="button" class="nav-item" id="exceptions-nav">
+          <span class="nav-icon" aria-hidden="true">⚑</span>
+          <span class="nav-title">Exceptions</span>
+          <span class="count count-alert" id="exception-count">0</span>
+        </button>
+        <button type="button" class="nav-item" id="pending-nav">
+          <span class="nav-icon" aria-hidden="true">◷</span>
+          <span class="nav-title">Pending writes</span>
+          <span class="count count-warn" id="pending-count">0</span>
+        </button>
+        <button type="button" class="nav-item" id="resolved-nav">
+          <span class="nav-icon" aria-hidden="true">✓</span>
+          <span class="nav-title">Resolved</span>
+          <span class="count" id="resolved-count">0</span>
+        </button>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="connection"><i id="mode-dot"></i><span id="mode">Connecting…</span></span>
+        <span class="sidebar-meta" id="last-sync">Sync pending</span>
+        <span class="sidebar-meta">Dellivery NDR pilot</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">OPERATIONS / NDR DESK</span>
+          <h1>Recovery command center</h1>
+          <p>Resolve delivery exceptions. Verify every action with the transport system.</p>
+        </div>
+        <div class="toolbar">
+          <span class="mode-pill" id="mode-pill">Connecting</span>
+          <button type="button" id="token" class="quiet">Access token</button>
+          <button type="button" id="sync" class="primary">↻ Sync TMS</button>
+        </div>
+      </header>
+
+      <div id="banner" class="banner hidden" role="status" aria-live="polite"></div>
+
+      <section class="metrics" id="metrics" aria-label="Operations metrics"></section>
+
+      <section class="workspace">
+        <div class="queue">
+          <div class="section-head">
+            <div>
+              <h2 id="queue-title">Recovery queue</h2>
+              <p id="queue-sub">Loading shipments…</p>
+            </div>
+            <div class="head-controls">
+              <button type="button" id="clear-filters" class="text-btn hidden">Reset filters</button>
+              <select id="sort" aria-label="Sort shipments">
+                <option value="priority">Exception first</option>
+                <option value="recent">Newest activity</option>
+                <option value="oldest">Oldest NDR</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filters">
+            <input id="search" type="search" placeholder="Search AWB, brand or city…" aria-label="Search AWB, brand or city">
+            <select id="reason" aria-label="Filter by reason"><option value="">All reasons</option></select>
+            <select id="status" aria-label="Filter by state"><option value="">All states</option></select>
+            <select id="lang" aria-label="Filter by language"><option value="">All languages</option></select>
+            <select id="brand" aria-label="Filter by brand"><option value="">All brands</option></select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Shipment</th>
+                  <th>Issue</th>
+                  <th>State &amp; write-back</th>
+                  <th>Language</th>
+                  <th class="col-time">Updated</th>
+                  <th class="col-arrow"></th>
+                </tr>
+              </thead>
+              <tbody id="shipments"></tbody>
+            </table>
+          </div>
+
+          <div class="pagination">
+            <button type="button" id="prev" class="quiet">← Previous</button>
+            <span id="pagination">1 / 1</span>
+            <button type="button" id="next" class="quiet">Next →</button>
+          </div>
+        </div>
+
+        <aside class="detail" id="detail" aria-label="Shipment detail panel">
+          <div class="empty">
+            <div class="empty-icon" aria-hidden="true">↻</div>
+            <h2>Select a shipment</h2>
+            <p>Inspect customer conversations, verified TMS outcomes, retry states and the chronological audit trail.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="economics" id="economics" aria-label="Recovery economics"></section>
+      <footer>RescueLoop · Verified recovery actions are potential recoveries, not confirmed final deliveries.</footer>
+    </main>
+  </div>
+
+  <div id="token-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="token-modal-title">
+    <form class="modal" id="token-form">
+      <div class="modal-head">
+        <h2 id="token-modal-title">Operator access token</h2>
+        <button type="button" id="token-close" class="icon-btn" aria-label="Close modal">✕</button>
+      </div>
+      <p class="modal-copy">Enter your private <code>OPS_TOKEN</code> to authenticate with the live operations tenant. Stored in this browser tab's session only.</p>
+      <label class="field-label" for="token-input">Access token</label>
+      <input id="token-input" type="password" autocomplete="off" placeholder="Enter OPS_TOKEN">
+      <div class="modal-actions">
+        <button type="button" id="token-clear" class="quiet">Clear token</button>
+        <button type="submit" class="primary">Save &amp; connect</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
