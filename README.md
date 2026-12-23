@@ -76,8 +76,8 @@ node --check web/ops.js
 node --check web/chat.js
 python scripts/evaluate.py "<path-to-sample_conversations.jsonl>" --out docs/eval_report.json
 ```
-Current suite: **41 passing unit, API, transport and adversarial tests** (`docs/test_report.txt`).  
-Note: the private 300-sample `sample_conversations.jsonl` file is excluded from the repository; point `scripts/evaluate.py` at your local copy to regenerate `docs/eval_report.json` after code changes.
+Current suite: **41 passing unit, API, transport and adversarial tests** ([test_report.txt](docs/test_report.txt)).  
+Fresh 300-sample development replay ([eval_report.json](docs/eval_report.json)): **300/300** (`100.0%`), **11/11** invalid pincodes rejected, median turn latency `51.45 ms`, p95 `120.83 ms` (Windows NTFS + real SQLite/Fernet; local fake transport, not hidden-test accuracy). Raw `.jsonl` stays excluded from Git.
 
 Live sandbox smoke (creates 5 fresh test NDRs in a **separate** test tenant, `opt_out` runs last because the sandbox shares a placeholder phone per tenant):
 ```powershell
@@ -91,7 +91,7 @@ cp .env.example .env
 docker compose up --build -d
 docker compose logs -f
 ```
-Recommended hosts for simplicity + persistent SQLite storage: **Render** (Blueprint included in `render.yaml`) or **Railway** (single web service from `Dockerfile`, persistent disk mounted at `/app/data`, `DB_PATH=/app/data/rescueloop.db`, `PORT` respected automatically, `ENABLE_EVAL_API=true`, secrets configured for `TMS_API_KEY`, `OPS_TOKEN`, `DATA_KEY`, health check `/health`, managed HTTPS). Never deploy multiple replicas against SQLite.
+Recommended hosts: **Render** ([render.yaml](render.yaml) is preconfigured for `plan: free` — zero cost, **no persistent disk**, so SQLite resets on restarts/redeploys and the service sleeps after ~15 min idle; for durable SQLite persistence across restarts, switch to `plan: starter` and attach a disk at `/app/data`) or **Railway** (single web service from `Dockerfile` with a volume at `/app/data`). Always run **one replica** with `DB_PATH=/app/data/rescueloop.db`, `ENABLE_EVAL_API=true`, secrets `TMS_API_KEY`, `OPS_TOKEN`, `DATA_KEY`, health check `/health`, and managed HTTPS.
 
 ## Publishing to GitHub (requires your approval)
 Before running `git push`, confirm `.env`, `data/`, `*.db*`, `.encryption-key`, `*.key` and `*.jsonl` do **not** appear in `git status`:

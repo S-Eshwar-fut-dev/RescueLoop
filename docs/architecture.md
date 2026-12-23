@@ -65,7 +65,7 @@ Base: `https://d2fx6o52qv8n2b.cloudfront.net` (`Authorization: Bearer <key>`).
 
 ## Optional LLM fallback evaluation
 We evaluated adding an optional LLM-based structured intent fallback for unseen colloquial phrasing. **Decision: keep the local deterministic NLU for this pilot without introducing a paid API dependency.**
-- Reasons: zero customer PII leaves the server, zero paid API cost (`CHAT_COST_INR=0`), ~2.4–4.9 ms turn latency in baseline replay, full Unicode safety for English/Hinglish/Hindi/Tamil, and zero risk of hallucinated mutations or unauthorized promises.
+- Reasons: zero customer PII leaves the server, zero paid API cost (`CHAT_COST_INR=0`), fast local turn execution (median `51.45 ms`, p95 `120.83 ms` end-to-end with SQLite+Fernet on Windows NTFS in [eval_report.json](eval_report.json)), full Unicode safety for English/Hinglish/Hindi/Tamil, and zero risk of hallucinated mutations or unauthorized promises.
 - If unseen-utterance evaluations later justify a fallback, keep the deterministic policy engine as the sole authority for TMS writes, require explicit user approval for any paid provider, redact PII (phone/address/AWB) before calling the model, enforce strict JSON schema validation on intent/entity proposals, disable model access to mutation endpoints, and measure blind accuracy delta before enabling by default.
 
 ## Data layout (schema v1)

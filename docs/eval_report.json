@@ -85,8 +85,8 @@
     "development_partition_pass": 240
   },
   "turn_latency_ms": {
-    "median": 2.41,
-    "p95": 4.87
+    "median": 51.45,
+    "p95": 120.83
   },
   "failures": []
 }
