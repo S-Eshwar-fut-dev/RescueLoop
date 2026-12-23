@@ -1,0 +1,48 @@
+C:\RescueLoop\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_eval_invalid_pincode_and_concurrent_confirm (test_adversarial.AdversarialAPI.test_eval_invalid_pincode_and_concurrent_confirm) ... ok
+test_ops_auth_and_webhook_secret_and_eval_lost_write (test_adversarial.AdversarialAPI.test_ops_auth_and_webhook_secret_and_eval_lost_write) ... ok
+test_indic_unicode_opt_out_phrases (test_adversarial.AdversarialNLU.test_indic_unicode_opt_out_phrases) ... ok
+test_month_name_and_indic_weekdays (test_adversarial.AdversarialNLU.test_month_name_and_indic_weekdays) ... ok
+test_negated_rto_and_prepaid (test_adversarial.AdversarialNLU.test_negated_rto_and_prepaid) ... ok
+test_negative_confirmation_is_deny (test_adversarial.AdversarialNLU.test_negative_confirmation_is_deny) ... ok
+test_pincode_in_middle_preserves_landmark_after (test_adversarial.AdversarialNLU.test_pincode_in_middle_preserves_landmark_after) ... ok
+test_prompt_injection_blocked_but_address_correction_allowed (test_adversarial.AdversarialNLU.test_prompt_injection_blocked_but_address_correction_allowed) ... ok
+test_stop_substring_not_false_opt_out (test_adversarial.AdversarialNLU.test_stop_substring_not_false_opt_out) ... ok
+test_street_name_with_slot_word_stays_address (test_adversarial.AdversarialNLU.test_street_name_with_slot_word_stays_address) ... ok
+test_429_penalizes_shared_limiter (test_adversarial.AdversarialTransport.test_429_penalizes_shared_limiter) ... ok
+test_empty_2xx_and_incomplete_read_trigger_reconcile (test_adversarial.AdversarialTransport.test_empty_2xx_and_incomplete_read_trigger_reconcile) ... ok
+test_matches_state_allows_extra_fields (test_adversarial.AdversarialTransport.test_matches_state_allows_extra_fields) ... ok
+test_pagination_loop_detected (test_adversarial.AdversarialTransport.test_pagination_loop_detected) ... ok
+test_parse_retry_after_numeric_and_http_date (test_adversarial.AdversarialTransport.test_parse_retry_after_numeric_and_http_date) ... ok
+test_active_for_timers_and_reminder_after_restart (test_adversarial.AdversarialWorkflow.test_active_for_timers_and_reminder_after_restart) ... ok
+test_brand_allowed_actions_enforced (test_adversarial.AdversarialWorkflow.test_brand_allowed_actions_enforced) ... ok
+test_clock_crosses_midnight_before_confirm_revalidates (test_adversarial.AdversarialWorkflow.test_clock_crosses_midnight_before_confirm_revalidates) ... ok
+test_language_switch_and_partial_address_with_unserviceable_pin (test_adversarial.AdversarialWorkflow.test_language_switch_and_partial_address_with_unserviceable_pin) ... ok
+test_metrics_and_economics_use_real_values (test_adversarial.AdversarialWorkflow.test_metrics_and_economics_use_real_values) ... ok
+test_no_plaintext_pii_or_key_in_db (test_adversarial.AdversarialWorkflow.test_no_plaintext_pii_or_key_in_db) ... ok
+test_reconcile_recovers_ambiguous_write_when_retry_fails (test_adversarial.AdversarialWorkflow.test_reconcile_recovers_ambiguous_write_when_retry_fails) ... ok
+test_stop_blocks_ambiguous_pending_write_retry (test_adversarial.AdversarialWorkflow.test_stop_blocks_ambiguous_pending_write_retry) ... ok
+test_stop_suppresses_across_phone_format_variants (test_adversarial.AdversarialWorkflow.test_stop_suppresses_across_phone_format_variants) ... ok
+test_contract_and_tenant_boundary (test_api.API.test_contract_and_tenant_boundary) ... ok
+test_flag (test_api.API.test_flag) ... ok
+test_ui_and_demo (test_api.API.test_ui_and_demo) ... ok
+test_429_500_reuses_idempotency_key (test_core.Transport.test_429_500_reuses_idempotency_key) ... ok
+test_limit (test_core.Transport.test_limit) ... ok
+test_pages (test_core.Transport.test_pages) ... ok
+test_abuse_not_return (test_core.Workflow.test_abuse_not_return) ... ok
+test_concurrent_confirmation (test_core.Workflow.test_concurrent_confirmation) ... ok
+test_encrypted_key (test_core.Workflow.test_encrypted_key) ... ok
+test_invalid_pin_correction (test_core.Workflow.test_invalid_pin_correction) ... ok
+test_lost_write_restart_same_key (test_core.Workflow.test_lost_write_restart_same_key) ... ok
+test_native_script (test_core.Workflow.test_native_script) ... ok
+test_no_promise (test_core.Workflow.test_no_promise) ... ok
+test_one_reminder (test_core.Workflow.test_one_reminder) ... ok
+test_sunday_never_substituted (test_core.Workflow.test_sunday_never_substituted) ... ok
+test_takeover_stop (test_core.Workflow.test_takeover_stop) ... ok
+test_tenant_isolation (test_core.Workflow.test_tenant_isolation) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 7.989s
+
+OK

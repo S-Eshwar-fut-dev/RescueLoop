@@ -1,0 +1,92 @@
+{
+  "fixture_count": 300,
+  "fixed_clock": "2026-12-23T10:00:00+05:30",
+  "transport": "local fake; not live TMS accuracy",
+  "results": {
+    "action:address_update": {
+      "pass": 55,
+      "total": 55,
+      "accuracy_pct": 100.0
+    },
+    "action:close_politely": {
+      "pass": 20,
+      "total": 20,
+      "accuracy_pct": 100.0
+    },
+    "action:no_promise": {
+      "pass": 17,
+      "total": 17,
+      "accuracy_pct": 100.0
+    },
+    "action:no_reply": {
+      "pass": 21,
+      "total": 21,
+      "accuracy_pct": 100.0
+    },
+    "action:opt_out": {
+      "pass": 15,
+      "total": 15,
+      "accuracy_pct": 100.0
+    },
+    "action:prepaid": {
+      "pass": 31,
+      "total": 31,
+      "accuracy_pct": 100.0
+    },
+    "action:reattempt": {
+      "pass": 97,
+      "total": 97,
+      "accuracy_pct": 100.0
+    },
+    "action:redirect": {
+      "pass": 18,
+      "total": 18,
+      "accuracy_pct": 100.0
+    },
+    "action:rto": {
+      "pass": 26,
+      "total": 26,
+      "accuracy_pct": 100.0
+    },
+    "language:en": {
+      "pass": 94,
+      "total": 94,
+      "accuracy_pct": 100.0
+    },
+    "language:hi": {
+      "pass": 69,
+      "total": 69,
+      "accuracy_pct": 100.0
+    },
+    "language:hinglish": {
+      "pass": 88,
+      "total": 88,
+      "accuracy_pct": 100.0
+    },
+    "language:ta": {
+      "pass": 49,
+      "total": 49,
+      "accuracy_pct": 100.0
+    },
+    "overall": {
+      "pass": 300,
+      "total": 300,
+      "accuracy_pct": 100.0
+    }
+  },
+  "invalid_pincodes": {
+    "passed": 11,
+    "total": 11
+  },
+  "partitions": {
+    "review_partition_total": 60,
+    "review_partition_pass": 60,
+    "development_partition_total": 240,
+    "development_partition_pass": 240
+  },
+  "turn_latency_ms": {
+    "median": 2.41,
+    "p95": 4.87
+  },
+  "failures": []
+}
