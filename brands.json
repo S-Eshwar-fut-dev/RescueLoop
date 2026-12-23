@@ -1,0 +1,5 @@
+{
+  "Demo Studio": {"tone":"supportive","language":"en","allowed_actions":["reattempt","address_update","prepaid","rto"]},
+  "Northstar": {"tone":"concise","language":"hinglish","allowed_actions":["reattempt","address_update","prepaid","rto"]},
+  "Wakefit": {"tone":"supportive","language":"en","allowed_actions":["reattempt","address_update","prepaid","rto"]}
+}
